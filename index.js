@@ -102,7 +102,7 @@ app.get('/orders', (_req, res) => {
 // default malformed rows.
 app.get('/summary', (_req, res) => {
   const totalItems = Object.values(orders)
-    .map((order) => order.items.length)
+    .map((order) => (order.items || []).length)
     .reduce((a, b) => a + b, 0)
   res.json({ orders: Object.keys(orders).length, totalItems })
 })
