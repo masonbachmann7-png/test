@@ -94,6 +94,19 @@ app.get('/orders', (_req, res) => {
   res.json(_.orderBy(list, ['customer'], ['asc']))
 })
 
+// BUG 3 — unguarded aggregate, the post-deploy rehearsal fingerprint.
+// GET /summary walks every order and reads items.length; order 1003 has no
+// items, so this throws "Cannot read properties of undefined (reading
+// 'length')" — a message and frame distinct from bugs 1 and 2, which are
+// dedup-burned for the UTC day they were first thrown. The fix: skip or
+// default malformed rows.
+app.get('/summary', (_req, res) => {
+  const totalItems = Object.values(orders)
+    .map((order) => order.items.length)
+    .reduce((a, b) => a + b, 0)
+  res.json({ orders: Object.keys(orders).length, totalItems })
+})
+
 app.use(bugstackErrorHandler())
 
 const port = process.env.PORT || 3000
