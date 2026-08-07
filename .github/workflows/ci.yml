@@ -1,0 +1,20 @@
+# Deliberately minimal CI — but load-bearing for the rehearsal.
+#
+# At autonomy 'review', BugStack opens the fix PR WITHOUT approval; the only
+# card that ever sits awaiting a human is the MERGE proposal, and that is
+# minted exclusively by a green check_suite/workflow_run webhook. A repo with
+# no Actions workflow produces no green event, so the "approve in the review
+# queue" moment never exists and the rehearsal stalls at an open PR forever.
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check index.js
