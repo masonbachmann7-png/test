@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "bugstack-sdk": "^2.2.1",
-    "express": "^4.19.2",
+    "express": "^4.20.0",
     "lodash": "4.17.20"
   },
   "engines": {
